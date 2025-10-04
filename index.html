@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartShop AI - المتجر الذكي المتطور</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, 10px); }
+            100% { transform: translate(0, -0px); }
+        }
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid orange;
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: orange; }
+        }
+        .pulse-ai {
+            animation: pulse-ai 2s infinite;
+        }
+        @keyframes pulse-ai {
+            0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- شريط التنعل المحسن -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <div class="text-2xl font-bold text-indigo-600 flex items-center">
+                    <i class="fas fa-robot mr-2"></i>
+                    SmartShop<span class="text-orange-500">AI</span>
+                </div>
+                <div class="hidden md:flex space-x-6 space-x-reverse">
+                    <a href="#" class="text-gray-700 hover:text-indigo-600 transition font-medium">الرئيسية</a>
+                    <a href="#" class="text-gray-700 hover:text-indigo-600 transition font-medium">المنتجات</a>
+                    <a href="#" class="text-gray-700 hover:text-indigo-600 transition font-medium">التوصيات</a>
+                    <a href="#" class="text-gray-700 hover:text-indigo-600 transition font-medium">المقارنة الذكية</a>
+                    <a href="#" class="text-gray-700 hover:text-indigo-600 transition font-medium">البحث بالصورة</a>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <div class="relative hidden md:block">
+                    <input type="text" placeholder="ابحث عن منتج..." class="w-64 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <button class="absolute left-3 top-2 text-gray-400">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition flex items-center pulse-ai">
+                    <i class="fas fa-robot mr-2"></i>المساعد الذكي
+                </button>
+                <button class="p-2 text-gray-600 hover:text-indigo-600 relative">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center">3</span>
+                </button>
+                <button class="p-2 text-gray-600 hover:text-indigo-600">
+                    <i class="fas fa-user text-xl"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- قسم البطل المحسن -->
+    <section class="gradient-bg text-white py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-10"></div>
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center relative z-10">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4 typewriter">تسوق بذكاء مع SmartShop AI</h1>
+                <p class="text-xl mb-6 opacity-90">اكتشف منتجات مخصصة لك باستخدام الذكاء الاصطناعي المتقدم</p>
+                <div class="flex flex-wrap gap-4 mb-6">
+                    <span class="bg-white/20 px-3 py-1 rounded-full text-sm">توصيات ذكية</span>
+                    <span class="bg-white/20 px-3 py-1 rounded-full text-sm">بحث بالصورة</span>
+                    <span class="bg-white/20 px-3 py-1 rounded-full text-sm">مقارنة منتجات</span>
+                    <span class="bg-white/20 px-3 py-1 rounded-full text-sm">تحليل المشاعر</span>
+                </div>
+                <div class="flex space-x-4 space-x-reverse flex-wrap gap-3">
+                    <button class="bg-white text-indigo-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition flex items-center">
+                        <i class="fas fa-bolt mr-2"></i> ابدأ التسوق الذكي
+                    </button>
+                    <button class="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-indigo-600 transition flex items-center">
+                        <i class="fas fa-robot mr-2"></i> جرب المساعد الذكي
+                    </button>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative">
+                    <div class="relative w-80 h-80 bg-white/10 rounded-2xl flex items-center justify-center floating">
+                        <i class="fas fa-robot text-9xl text-white"></i>
+                        <div class="absolute -top-2 -right-2 bg-orange-500 text-white rounded-full w-16 h-16 flex items-center justify-center animate-pulse">
+                            <i class="fas fa-brain text-2xl"></i>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-5 -left-5 bg-green-500 text-white rounded-lg p-3 shadow-lg">
+                        <div class="flex items-center">
+                            <i class="fas fa-chart-line mr-2"></i>
+                            <span>+25% مبيعات هذا الأسبوع</span>
+                        </div>
+                    </div>
+                    <div class="absolute -top-5 -right-5 bg-purple-500 text-white rounded-lg p-3 shadow-lg">
+                        <div class="flex items-center">
+                            <i class="fas fa-users mr-2"></i>
+                            <span>+1500 عميل جديد</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- إحصائيات سريعة -->
+    <section class="py-10 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-indigo-50 p-6 rounded-xl text-center">
+                    <i class="fas fa-robot text-3xl text-indigo-600 mb-3"></i>
+                    <h3 class="text-2xl font-bold text-indigo-700">5,247</h3>
+                    <p class="text-gray-600">توصية ذكية اليوم</p>
+                </div>
+                <div class="bg-green-50 p-6 rounded-xl text-center">
+                    <i class="fas fa-shopping-cart text-3xl text-green-600 mb-3"></i>
+                    <h3 class="text-2xl font-bold text-green-700">1,892</h3>
+                    <p class="text-gray-600">طلب عبر المساعد الذكي</p>
+                </div>
+                <div class="bg-purple-50 p-6 rounded-xl text-center">
+                    <i class="fas fa-image text-3xl text-purple-600 mb-3"></i>
+                    <h3 class="text-2xl font-bold text-purple-700">3,415</h3>
+                    <p class="text-gray-600">بحث بالصورة هذا الشهر</p>
+                </div>
+                <div class="bg-orange-50 p-6 rounded-xl text-center">
+                    <i class="fas fa-star text-3xl text-orange-600 mb-3"></i>
+                    <h3 class="text-2xl font-bold text-orange-700">4.8/5</h3>
+                    <p class="text-gray-600">تقييم العملاء</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التوصيات الذكية المحسن -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h2 class="text-3xl font-bold mb-2">توصيات مخصصة لك</h2>
+                    <p class="text-gray-600">الذكاء الاصطناعي يحلل اهتماماتك ويقدم لك أفضل المنتجات</p>
+                </div>
+                <div class="flex space-x-3 space-x-reverse">
+                    <button class="bg-white border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50 transition">
+                        <i class="fas fa-filter mr-2"></i>تصفية
+                    </button>
+                    <button class="bg-white border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50 transition">
+                        <i class="fas fa-sort mr-2"></i>ترتيب
+                    </button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="recommendations">
+                <!-- سيتم ملء هذا القسم باستخدام JavaScript -->
+            </div>
+            
+            <div class="text-center mt-10">
+                <button id="refreshRecommendations" class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition inline-flex items-center">
+                    <i class="fas fa-sync-alt mr-2"></i>تحديث التوصيات الذكية
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- البحث بالصورة -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-2">البحث الذكي بالصور</h2>
+            <p class="text-gray-600 text-center mb-8">التقط صورة لمنتج أو انزل صورة للعثور على منتجات مشابهة</p>
+            
+            <div class="max-w-3xl mx-auto bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-8 border border-blue-200">
+                <div class="text-center mb-6">
+                    <i class="fas fa-camera text-5xl text-blue-500 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800">ابحث باستخدام الصور</h3>
+                    <p class="text-gray-600 mt-2">انزل صورة أو التقط واحدة للعثور على منتجات مشابهة</p>
+                </div>
+                
+                <div class="border-2 border-dashed border-blue-300 rounded-xl p-8 text-center bg-white mb-6" id="dropZone">
+                    <i class="fas fa-cloud-upload-alt text-4xl text-blue-400 mb-4"></i>
+                    <p class="text-gray-600 mb-4">اسحب وأفلت الصورة هنا أو</p>
+                    <button class="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition">
+                        <i class="fas fa-folder-open mr-2"></i>اختر صورة
+                    </button>
+                    <input type="file" id="imageUpload" class="hidden" accept="image/*">
+                </div>
+                
+                <div class="bg-white rounded-xl p-4 hidden" id="searchResults">
+                    <h4 class="font-bold text-lg mb-4">النتائج المشابهة:</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="similarProducts">
+                        <!-- سيتم ملء هذا القسم بالمنتجات المشابهة -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المقارنة الذكية -->
+    <section class="py-12 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-2">المقارنة الذكية</h2>
+            <p class="text-gray-600 text-center mb-8">قارن بين المنتجات باستخدام الذكاء الاصطناعي لاتخاذ أفضل قرار</p>
+            
+            <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="p-6 border-b border-gray-200">
+                    <h3 class="text-xl font-bold">اختر منتجين للمقارنة:</h3>
+                </div>
+                
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div class="border border-gray-300 rounded-lg p-4">
+                            <h4 class="font-bold mb-3">المنتج الأول</h4>
+                            <select class="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" id="product1Select">
+                                <option value="">اختر منتج</option>
+                            </select>
+                            <div class="mt-4 hidden" id="product1Details">
+                                <!-- تفاصيل المنتج الأول -->
+                            </div>
+                        </div>
+                        
+                        <div class="border border-gray-300 rounded-lg p-4">
+                            <h4 class="font-bold mb-3">المنتج الثاني</h4>
+                            <select class="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" id="product2Select">
+                                <option value="">اختر منتج</option>
+                            </select>
+                            <div class="mt-4 hidden" id="product2Details">
+                                <!-- تفاصيل المنتج الثاني -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button id="compareProducts" class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition flex items-center justify-center" disabled>
+                        <i class="fas fa-balance-scale mr-2"></i> قارن باستخدام الذكاء الاصطناعي
+                    </button>
+                    
+                    <div class="mt-8 hidden" id="comparisonResult">
+                        <h4 class="text-xl font-bold mb-4">نتيجة المقارنة:</h4>
+                        <div class="bg-gray-50 rounded-xl p-4">
+                            <canvas id="comparisonChart" height="100"></canvas>
+                        </div>
+                        <div class="mt-6 p-4 bg-green-50 rounded-lg border border-green-200" id="aiRecommendation">
+                            <!-- التوصية الذكية -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المساعد الذكي المحسن -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-2">مساعد التسوق الذكي المتقدم</h2>
+            <p class="text-gray-600 text-center mb-8">اسأل عن أي منتج أو احصل على نصائح تسوق مخصصة</p>
+            
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200">
+                <div class="p-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-robot text-2xl text-indigo-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">مساعد SmartShop المتقدم</h3>
+                            <p class="text-sm opacity-80">كيف يمكنني مساعدتك اليوم؟</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2 space-x-reverse">
+                        <button class="bg-white/20 p-2 rounded-lg hover:bg-white/30 transition">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button class="bg-white/20 p-2 rounded-lg hover:bg-white/30 transition">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="p-4 h-80 overflow-y-auto bg-gray-50" id="chatMessages">
+                    <div class="flex justify-start mb-4">
+                        <div class="bg-white rounded-xl p-4 max-w-xs md:max-w-md shadow-sm border border-gray-200">
+                            <p>مرحباً! أنا مساعد SmartShop الذكي المتقدم. كيف يمكنني مساعدتك في التسوق اليوم؟</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-4 border-t border-gray-200 bg-white">
+                    <div class="flex mb-3">
+                        <button class="bg-gray-100 text-gray-700 px-3 py-1 rounded-lg text-sm mr-2 hover:bg-gray-200 transition">
+                            <i class="fas fa-tag mr-1"></i> عروض اليوم
+                        </button>
+                        <button class="bg-gray-100 text-gray-700 px-3 py-1 rounded-lg text-sm mr-2 hover:bg-gray-200 transition">
+                            <i class="fas fa-star mr-1"></i> منتجات متميزة
+                        </button>
+                        <button class="bg-gray-100 text-gray-700 px-3 py-1 rounded-lg text-sm hover:bg-gray-200 transition">
+                            <i class="fas fa-percentage mr-1"></i> خصومات
+                        </button>
+                    </div>
+                    <div class="flex">
+                        <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا أو اختر من الاقتراحات أعلاه..." class="flex-1 border border-gray-300 rounded-l-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button id="sendMessage" class="bg-indigo-600 text-white px-6 py-3 rounded-r-lg hover:bg-indigo-700 transition flex items-center">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- لوحة التحليل والتقارير -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-2">تحليلاتك الشخصية</h2>
+            <p class="text-gray-600 text-center mb-8">الذكاء الاصطناعي يحلل عادات تسوقك لتقديم رؤى مفيدة</p>
+            
+            <div class="max-w-6xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+                    <h3 class="text-xl font-bold">تقارير التسوق الذكية</h3>
+                    <div class="flex space-x-2 space-x-reverse">
+                        <button class="bg-indigo-100 text-indigo-600 px-4 py-2 rounded-lg text-sm font-medium">هذا الأسبوع</button>
+                        <button class="bg-gray-100 text-gray-600 px-4 py-2 rounded-lg text-sm font-medium">هذا الشهر</button>
+                        <button class="bg-gray-100 text-gray-600 px-4 py-2 rounded-lg text-sm font-medium">هذا العام</button>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-bold text-lg mb-4">أنماط تسوقك</h4>
+                            <div class="bg-gray-50 rounded-xl p-4 h-64">
+                                <canvas id="shoppingPatternChart"></canvas>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-4">توصيات مخصصة لك</h4>
+                            <div class="space-y-4">
+                                <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h5 class="font-bold text-blue-700">زيادة ميزانيتك للإلكترونيات</h5>
+                                            <p class="text-sm text-blue-600 mt-1">بناءً على اهتمامك السابق، نوصي بتخصيص 30% أكثر للإلكترونيات</p>
+                                        </div>
+                                        <i class="fas fa-lightbulb text-yellow-500 text-xl"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h5 class="font-bold text-green-700">فرصة توفير 15%</h5>
+                                            <p class="text-sm text-green-600 mt-1">من خلال شراء هذه المجموعة معاً، يمكنك توفير 15% من التكلفة</p>
+                                        </div>
+                                        <i class="fas fa-piggy-bank text-green-500 text-xl"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-purple-50 border border-purple-200 rounded-xl p-4">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h5 class="font-bold text-purple-700">منتجات تناسب ذوقك</h5>
+                                            <p class="text-sm text-purple-600 mt-1">اكتشف 12 منتجاً جديداً يتناسب مع تفضيلاتك الشخصية</p>
+                                        </div>
+                                        <i class="fas fa-gem text-purple-500 text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم تحليل المشاعر المحسن -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-2">محلل المشاعر المتقدم</h2>
+            <p class="text-gray-600 text-center mb-8">الذكاء الاصطناعي يحلل مشاعر المراجعات لتقديم رؤى أفضل</p>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 border border-blue-200">
+                        <h3 class="text-xl font-bold mb-4">تحليل مشاعر المراجعات</h3>
+                        <textarea id="reviewInput" placeholder="اكتب مراجعة للمنتج هنا..." class="w-full h-40 border border-gray-300 rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-4"></textarea>
+                        <button id="analyzeSentiment" class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition w-full flex items-center justify-center">
+                            <i class="fas fa-chart-line mr-2"></i>تحليل المشاعر المتقدم
+                        </button>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6 border border-purple-200">
+                        <h3 class="text-xl font-bold mb-4">نتيجة التحليل</h3>
+                        <div id="sentimentResult" class="hidden">
+                            <div class="flex items-center mb-4">
+                                <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center mr-4 shadow-sm">
+                                    <i class="fas fa-smile text-3xl text-yellow-500" id="sentimentIcon"></i>
+                                </div>
+                                <div>
+                                    <p id="sentimentText" class="font-medium text-lg"></p>
+                                    <p id="sentimentConfidence" class="text-sm text-gray-600"></p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl p-4 mt-4">
+                                <h4 class="font-bold mb-2">الكلمات المفتاحية:</h4>
+                                <div class="flex flex-wrap gap-2" id="keywordsList">
+                                    <!-- الكلمات المفتاحية -->
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl p-4 mt-4">
+                                <h4 class="font-bold mb-2">نقاط القوة والضعف:</h4>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <h5 class="text-green-600 font-medium text-sm">نقاط القوة</h5>
+                                        <ul class="list-disc list-inside text-sm mt-1 text-green-600" id="strengthsList">
+                                            <!-- نقاط القوة -->
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h5 class="text-red-600 font-medium text-sm">نقاط الضعف</h5>
+                                        <ul class="list-disc list-inside text-sm mt-1 text-red-600" id="weaknessesList">
+                                            <!-- نقاط الضعف -->
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="sentimentPlaceholder" class="text-center py-10 text-gray-500">
+                            <i class="fas fa-comment-dots text-4xl mb-3 opacity-50"></i>
+                            <p>ستظهر نتيجة التحليل هنا</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold text-white mb-4 flex items-center">
+                        <i class="fas fa-robot mr-2"></i>
+                        SmartShop<span class="text-orange-500">AI</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">منصة التسوق الذكية التي تستخدم الذكاء الاصطناعي لتقديم تجربة تسوق فريدة ومخصصة.</p>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-600 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">الرئيسية</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">جميع المنتجات</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">التوصيات الذكية</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">المساعد الذكي</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">المميزات</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">البحث بالصورة</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">المقارنة الذكية</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">تحليل المشاعر</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">التقارير الشخصية</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">النشرة البريدية</h4>
+                    <p class="text-gray-400 mb-4">اشترك للحصول على أحدث العروض والتوصيات</p>
+                    <div class="flex">
+                        <input type="email" placeholder="بريدك الإلكتروني" class="flex-1 bg-gray-700 border border-gray-600 rounded-l-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button class="bg-indigo-600 text-white px-4 py-2 rounded-r-lg hover:bg-indigo-700 transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>جميع الحقوق محفوظة © 2025 YWP. تم التطوير باستخدام أحدث تقنيات الذكاء الاصطناعي.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات وهمية للمنتجات
+        const products = [
+            { id: 1, name: "ساعة ذكية متطورة", price: 299, category: "إلكترونيات", image: "https://via.placeholder.com/300", rating: 4.5, features: ["تتبع اللياقة", "مقاومة الماء", "شاشة ملونة"], popularity: 85 },
+            { id: 2, name: "سماعات لاسلكية", price: 149, category: "إلكترونيات", image: "https://via.placeholder.com/300", rating: 4.2, features: ["إلغاء الضوضاء", "بطارية 20 ساعة", "شحن سريع"], popularity: 92 },
+            { id: 3, name: "كتاب تطوير الذات", price: 45, category: "كتب", image: "https://via.placeholder.com/300", rating: 4.7, features: ["384 صفحة", "غلاف فاخر", "إصدار محدود"], popularity: 78 },
+            { id: 4, name: "حقيبة ظهر مريحة", price: 89, category: "أزياء", image: "https://via.placeholder.com/300", rating: 4.0, features: ["مقاومة للماء", "جيب لابتوب", "مريحة للظهر"], popularity: 65 },
+            { id: 5, name: "جهاز طبخ صحي", price: 199, category: "منزل", image: "https://via.placeholder.com/300", rating: 4.8, features: ["طبخ بالبخار", "شاشة رقمية", "برامج متعددة"], popularity: 88 },
+            { id: 6, name: "لعبة أطفال تعليمية", price: 75, category: "أطفال", image: "https://via.placeholder.com/300", rating: 4.3, features: ["تعليم التفكير", "آمنة للأطفال", "ألوان جذابة"], popularity: 72 },
+            { id: 7, name: "ماوس لاسلكي", price: 59, category: "إلكترونيات", image: "https://via.placeholder.com/300", rating: 4.6, features: ["DPI قابل للتعديل", "شحن USB-C", "تصميم مريح"], popularity: 90 },
+            { id: 8, name: "نظارة شمسية", price: 120, category: "أزياء", image: "https://via.placeholder.com/300", rating: 4.1, features: ["حماية من الأشعة", "إطار خفيف", "تصميم عصري"], popularity: 68 }
+        ];
+
+        // تهيئة الموقع
+        document.addEventListener('DOMContentLoaded', function() {
+            displayRecommendations();
+            setupChat();
+            setupSentimentAnalysis();
+            setupProductComparison();
+            setupImageSearch();
+            setupAnalyticsDashboard();
+            
+            // تحديث التوصيات عند النقر على الزر
+            document.getElementById('refreshRecommendations').addEventListener('click', displayRecommendations);
+        });
+
+        // محاكاة توصيات الذكاء الاصطناعي
+        function getAIRecommendations() {
+            // في التطبيق الحقيقي، سيتم استدعاء API للذكاء الاصطناعي
+            // هنا نستخدم محاكاة أكثر تطوراً
+            const shuffled = [...products].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, 4);
+        }
+
+        // عرض التوصيات
+        function displayRecommendations() {
+            const recommendationsContainer = document.getElementById('recommendations');
+            const recommendations = getAIRecommendations();
+            
+            recommendationsContainer.innerHTML = '';
+            
+            recommendations.forEach(product => {
+                const discount = Math.random() > 0.7 ? Math.floor(Math.random() * 30) + 10 : 0;
+                const finalPrice = discount ? product.price * (1 - discount/100) : product.price;
+                
+                const productCard = `
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition product-card border border-gray-200">
+                        <div class="h-48 bg-gradient-to-br from-indigo-100 to-purple-100 flex items-center justify-center relative">
+                            <i class="fas fa-image text-5xl text-indigo-300"></i>
+                            ${discount ? `<div class="absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded-lg text-sm font-bold">${discount}%</div>` : ''}
+                            <button class="absolute top-3 right-3 bg-white/80 w-8 h-8 rounded-full flex items-center justify-center hover:bg-white transition">
+                                <i class="fas fa-heart text-gray-400 hover:text-red-500"></i>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-lg mb-1">${product.name}</h3>
+                            <p class="text-gray-600 text-sm mb-2">${product.category}</p>
+                            <div class="flex items-center mb-2">
+                                <div class="flex text-yellow-400">
+                                    ${Array.from({length: 5}, (_, i) => 
+                                        `<i class="fas fa-star${i < Math.floor(product.rating) ? '' : '-half-alt'}"></i>`
+                                    ).join('')}
+                                </div>
+                                <span class="text-gray-500 text-sm mr-2">${product.rating}</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    ${discount ? `
+                                        <div class="flex items-center">
+                                            <span class="font-bold text-indigo-600">${finalPrice.toFixed(0)} ريال</span>
+                                            <span class="text-gray-400 line-through text-sm mr-2">${product.price} ريال</span>
+                                        </div>
+                                    ` : `<span class="font-bold text-indigo-600">${product.price} ريال</span>`}
+                                </div>
+                                <div class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">
+                                    <i class="fas fa-fire mr-1"></i>${product.popularity}%
+                                </div>
+                            </div>
+                            <button class="mt-3 w-full bg-indigo-600 text-white py-2 rounded-lg font-semibold hover:bg-indigo-700 transition flex items-center justify-center">
+                                <i class="fas fa-cart-plus mr-2"></i> أضف إلى السلة
+                            </button>
+                        </div>
+                    </div>
+                `;
+                recommendationsContainer.innerHTML += productCard;
+            });
+        }
+
+        // محاكاة ردود المساعد الذكي
+        function getAIResponse(message) {
+            const responses = {
+                "ساعدني": "بالطبع! هل تبحث عن منتج معين أم تحتاج لتوصيات مخصصة؟",
+                "توصيات": "بناءً على تصفحك السابق، أرى أنك مهتم بالإلكترونيات. هل ترغب في رؤية أحدث الأجهزة الذكية؟",
+                "سعر": "يمكنني مساعدتك في العثور على أفضل العروض. ما هو نوع المنتج الذي تبحث عنه؟",
+                "شكراً": "العفو! دائماً سعيد بمساعدتك. هل تحتاج لأي شيء آخر؟",
+                "عروض": "لدينا عروض رائعة هذا الأسبوع! هل تريد أن أظهر لك أفضل الصفقات؟",
+                "خصم": "هناك خصومات تصل إلى 30% على الإلكترونيات والمنتجات المنزلية. أي فئة تهتم بها؟",
+                "default": "أفهم أنك تبحث عن: '" + message + "'. دعني أستخدم الذكاء الاصطناعي المتقدم للعثور على أفضل الحلول لك!"
+            };
+            
+            const lowerMessage = message.toLowerCase();
+            for (const key in responses) {
+                if (lowerMessage.includes(key)) {
+                    return responses[key];
+                }
+            }
+            return responses.default;
+        }
+
+        // إدارة الدردشة
+        function setupChat() {
+            const chatMessages = document.getElementById('chatMessages');
+            const chatInput = document.getElementById('chatInput');
+            const sendButton = document.getElementById('sendMessage');
+            
+            function addMessage(message, isUser = false) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `flex ${isUser ? 'justify-end' : 'justify-start'} mb-4`;
+                
+                const messageContent = document.createElement('div');
+                messageContent.className = `rounded-xl p-4 max-w-xs md:max-w-md shadow-sm ${isUser ? 'bg-indigo-600 text-white' : 'bg-white border border-gray-200'}`;
+                messageContent.innerHTML = `<p>${message}</p>`;
+                
+                messageDiv.appendChild(messageContent);
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            function sendMessage() {
+                const message = chatInput.value.trim();
+                if (message) {
+                    addMessage(message, true);
+                    chatInput.value = '';
+                    
+                    // إظهار مؤشر الكتابة
+                    const typingIndicator = document.createElement('div');
+                    typingIndicator.className = 'flex justify-start mb-4';
+                    typingIndicator.innerHTML = `
+                        <div class="bg-white rounded-xl p-4 max-w-xs md:max-w-md shadow-sm border border-gray-200">
+                            <div class="flex space-x-1">
+                                <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                                <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                                <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.4s"></div>
+                            </div>
+                        </div>
+                    `;
+                    chatMessages.appendChild(typingIndicator);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                    
+                    // محاكاة وقت معالجة الذكاء الاصطناعي
+                    setTimeout(() => {
+                        chatMessages.removeChild(typingIndicator);
+                        const response = getAIResponse(message);
+                        addMessage(response);
+                    }, 1500);
+                }
+            }
+            
+            sendButton.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+        }
+
+        // تحليل المشاعر
+        function setupSentimentAnalysis() {
+            const analyzeButton = document.getElementById('analyzeSentiment');
+            const reviewInput = document.getElementById('reviewInput');
+            const sentimentResult = document.getElementById('sentimentResult');
+            const sentimentPlaceholder = document.getElementById('sentimentPlaceholder');
+            const sentimentIcon = document.getElementById('sentimentIcon');
+            const sentimentText = document.getElementById('sentimentText');
+            const sentimentConfidence = document.getElementById('sentimentConfidence');
+            const keywordsList = document.getElementById('keywordsList');
+            const strengthsList = document.getElementById('strengthsList');
+            const weaknessesList = document.getElementById('weaknessesList');
+            
+            analyzeButton.addEventListener('click', () => {
+                const review = reviewInput.value.trim();
+                if (review) {
+                    // محاكاة تحليل المشاعر بالذكاء الاصطناعي
+                    const sentimentScore = Math.random();
+                    let sentiment, icon, color, confidence;
+                    
+                    if (sentimentScore > 0.7) {
+                        sentiment = "إيجابي جداً";
+                        icon = "fa-smile-beam";
+                        color = "text-green-500";
+                    } else if (sentimentScore > 0.5) {
+                        sentiment = "إيجابي";
+                        icon = "fa-smile";
+                        color = "text-green-400";
+                    } else if (sentimentScore > 0.3) {
+                        sentiment = "محايد";
+                        icon = "fa-meh";
+                        color = "text-yellow-500";
+                    } else {
+                        sentiment = "سلبي";
+                        icon = "fa-frown";
+                        color = "text-red-500";
+                    }
+                    
+                    confidence = (Math.random() * 20 + 75).toFixed(1); // ثقة بين 75% و 95%
+                    
+                    sentimentIcon.className = `fas ${icon} ${color}`;
+                    sentimentText.textContent = `المشاعر: ${sentiment}`;
+                    sentimentConfidence.textContent = `مستوى الثقة: ${confidence}%`;
+                    
+                    // محاكاة الكلمات المفتاحية
+                    const sampleKeywords = ["جودة", "سعر مناسب", "توصيل سريع", "تصميم جميل", "سهولة الاستخدام"];
+                    const selectedKeywords = sampleKeywords.sort(() => 0.5 - Math.random()).slice(0, 3);
+                    
+                    keywordsList.innerHTML = '';
+                    selectedKeywords.forEach(keyword => {
+                        const keywordElement = document.createElement('span');
+                        keywordElement.className = 'bg-blue-100 text-blue-800 px-2 py-1 rounded-lg text-sm';
+                        keywordElement.textContent = keyword;
+                        keywordsList.appendChild(keywordElement);
+                    });
+                    
+                    // محاكاة نقاط القوة والضعف
+                    const sampleStrengths = ["جودة المنتج عالية", "التغليف ممتاز", "الخدمة سريعة"];
+                    const sampleWeaknesses = ["السعر مرتفع قليلاً", "التوصيل تأخر يومين", "الألوان محدودة"];
+                    
+                    strengthsList.innerHTML = '';
+                    sampleStrengths.forEach(strength => {
+                        const li = document.createElement('li');
+                        li.textContent = strength;
+                        strengthsList.appendChild(li);
+                    });
+                    
+                    weaknessesList.innerHTML = '';
+                    sampleWeaknesses.forEach(weakness => {
+                        const li = document.createElement('li');
+                        li.textContent = weakness;
+                        weaknessesList.appendChild(li);
+                    });
+                    
+                    sentimentPlaceholder.classList.add('hidden');
+                    sentimentResult.classList.remove('hidden');
+                }
+            });
+        }
+
+        // إعداد المقارنة بين المنتجات
+        function setupProductComparison() {
+            const product1Select = document.getElementById('product1Select');
+            const product2Select = document.getElementById('product2Select');
+            const compareButton = document.getElementById('compareProducts');
+            const comparisonResult = document.getElementById('comparisonResult');
+            const aiRecommendation = document.getElementById('aiRecommendation');
+            
+            // تعبئة خيارات المنتجات
+            products.forEach(product => {
+                const option1 = document.createElement('option');
+                option1.value = product.id;
+                option1.textContent = product.name;
+                product1Select.appendChild(option1);
+                
+                const option2 = document.createElement('option');
+                option2.value = product.id;
+                option2.textContent = product.name;
+                product2Select.appendChild(option2);
+            });
+            
+            // تفعيل زر المقارنة عند اختيار منتجين
+            function updateCompareButton() {
+                const product1Selected = product1Select.value;
+                const product2Selected = product2Select.value;
+                
+                if (product1Selected && product2Selected && product1Selected !== product2Selected) {
+                    compareButton.disabled = false;
+                } else {
+                    compareButton.disabled = true;
+                }
+            }
+            
+            product1Select.addEventListener('change', updateCompareButton);
+            product2Select.addEventListener('change', updateCompareButton);
+            
+            // إجراء المقارنة
+            compareButton.addEventListener('click', () => {
+                const product1Id = parseInt(product1Select.value);
+                const product2Id = parseInt(product2Select.value);
+                
+                const product1 = products.find(p => p.id === product1Id);
+                const product2 = products.find(p => p.id === product2Id);
+                
+                if (product1 && product2) {
+                    // إنشاء مخطط المقارنة
+                    const ctx = document.getElementById('comparisonChart').getContext('2d');
+                    
+                    // محاكاة تحليل الذكاء الاصطناعي
+                    const winner = product1.rating > product2.rating ? product1 : product2;
+                    const reason = winner === product1 ? 
+                        `بناءً على تحليل الذكاء الاصطناعي، نوصي ب${product1.name} لأنه يتمتع بتقييم أعلى وميزات أكثر تطوراً.` : 
+                        `بناءً على تحليل الذكاء الاصطناعي، نوصي ب${product2.name} لأنه يوفر قيمة أفضل مقابل السعر.`;
+                    
+                    aiRecommendation.innerHTML = `
+                        <div class="flex items-start">
+                            <i class="fas fa-robot text-2xl text-green-500 mr-3 mt-1"></i>
+                            <div>
+                                <h5 class="font-bold text-green-700">التوصية الذكية:</h5>
+                                <p class="text-green-600 mt-1">${reason}</p>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // إنشاء مخطط المقارنة
+                    new Chart(ctx, {
+                        type: 'radar',
+                        data: {
+                            labels: ['السعر', 'الجودة', 'الشعبية', 'التقييم', 'الميزات'],
+                            datasets: [
+                                {
+                                    label: product1.name,
+                                    data: [
+                                        100 - (product1.price / 3), 
+                                        product1.rating * 20, 
+                                        product1.popularity, 
+                                        product1.rating * 20, 
+                                        product1.features.length * 20
+                                    ],
+                                    backgroundColor: 'rgba(79, 70, 229, 0.2)',
+                                    borderColor: 'rgba(79, 70, 229, 1)',
+                                    borderWidth: 2
+                                },
+                                {
+                                    label: product2.name,
+                                    data: [
+                                        100 - (product2.price / 3), 
+                                        product2.rating * 20, 
+                                        product2.popularity, 
+                                        product2.rating * 20, 
+                                        product2.features.length * 20
+                                    ],
+                                    backgroundColor: 'rgba(236, 72, 153, 0.2)',
+                                    borderColor: 'rgba(236, 72, 153, 1)',
+                                    borderWidth: 2
+                                }
+                            ]
+                        },
+                        options: {
+                            scales: {
+                                r: {
+                                    angleLines: {
+                                        display: true
+                                    },
+                                    suggestedMin: 0,
+                                    suggestedMax: 100
+                                }
+                            }
+                        }
+                    });
+                    
+                    comparisonResult.classList.remove('hidden');
+                }
+            });
+        }
+
+        // إعداد البحث بالصورة
+        function setupImageSearch() {
+            const dropZone = document.getElementById('dropZone');
+            const imageUpload = document.getElementById('imageUpload');
+            const searchResults = document.getElementById('searchResults');
+            const similarProducts = document.getElementById('similarProducts');
+            
+            // تفعيل سحب وإفلات الصور
+            dropZone.addEventListener('click', () => {
+                imageUpload.click();
+            });
+            
+            imageUpload.addEventListener('change', function(e) {
+                if (this.files && this.files[0]) {
+                    handleImageUpload(this.files[0]);
+                }
+            });
+            
+            // منع السلوك الافتراضي لسحب الملفات
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            // إضافة تأثيرات للسحب
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, highlight, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, unhighlight, false);
+            });
+            
+            function highlight() {
+                dropZone.classList.add('bg-blue-100', 'border-blue-400');
+            }
+            
+            function unhighlight() {
+                dropZone.classList.remove('bg-blue-100', 'border-blue-400');
+            }
+            
+            // معالجة السحب والإفلات
+            dropZone.addEventListener('drop', handleDrop, false);
+            
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                
+                if (files.length) {
+                    handleImageUpload(files[0]);
+                }
+            }
+            
+            function handleImageUpload(file) {
+                if (!file.type.match('image.*')) {
+                    alert('الرجاء تحميل صورة فقط');
+                    return;
+                }
+                
+                // محاكاة معالجة الصورة بالذكاء الاصطناعي
+                dropZone.innerHTML = `
+                    <div class="text-center">
+                        <i class="fas fa-spinner fa-spin text-3xl text-blue-500 mb-3"></i>
+                        <p class="text-gray-600">جاري تحليل الصورة باستخدام الذكاء الاصطناعي...</p>
+                    </div>
+                `;
+                
+                // محاكاة وقت المعالجة
+                setTimeout(() => {
+                    // عرض نتائج البحث
+                    displaySimilarProducts();
+                    searchResults.classList.remove('hidden');
+                    
+                    // إعادة تعيين منطقة السحب
+                    dropZone.innerHTML = `
+                        <i class="fas fa-check-circle text-4xl text-green-500 mb-4"></i>
+                        <p class="text-gray-600 mb-4">تم تحليل الصورة بنجاح! إليك النتائج:</p>
+                        <button class="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition">
+                            <i class="fas fa-sync-alt mr-2"></i>بحث جديد
+                        </button>
+                    `;
+                }, 2000);
+            }
+            
+            function displaySimilarProducts() {
+                // محاكاة نتائج البحث
+                const similar = [...products].sort(() => 0.5 - Math.random()).slice(0, 4);
+                
+                similarProducts.innerHTML = '';
+                similar.forEach(product => {
+                    const similarity = (Math.random() * 30 + 70).toFixed(0); // تشابه بين 70% و 100%
+                    
+                    const productElement = `
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                            <div class="h-32 bg-gradient-to-br from-indigo-100 to-purple-100 flex items-center justify-center">
+                                <i class="fas fa-image text-3xl text-indigo-300"></i>
+                            </div>
+                            <div class="p-3">
+                                <h5 class="font-bold text-sm mb-1">${product.name}</h5>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-indigo-600 font-bold">${product.price} ريال</span>
+                                    <span class="text-green-600 text-xs bg-green-100 px-2 py-1 rounded">${similarity}%</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    similarProducts.innerHTML += productElement;
+                });
+            }
+        }
+
+        // إعداد لوحة التحليلات
+        function setupAnalyticsDashboard() {
+            const ctx = document.getElementById('shoppingPatternChart').getContext('2d');
+            
+            // إنشاء مخطط أنماط التسوق
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['إلكترونيات', 'أزياء', 'منزل', 'كتب', 'أطفال'],
+                    datasets: [{
+                        data: [35, 25, 20, 10, 10],
+                        backgroundColor: [
+                            'rgba(79, 70, 229, 0.8)',
+                            'rgba(236, 72, 153, 0.8)',
+                            'rgba(16, 185, 129, 0.8)',
+                            'rgba(245, 158, 11, 0.8)',
+                            'rgba(139, 92, 246, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(79, 70, 229, 1)',
+                            'rgba(236, 72, 153, 1)',
+                            'rgba(16, 185, 129, 1)',
+                            'rgba(245, 158, 11, 1)',
+                            'rgba(139, 92, 246, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        title: {
+                            display: true,
+                            text: 'توزيع مشترياتك'
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
